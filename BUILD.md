@@ -62,6 +62,12 @@ display/snowy/build-snowy.sh /path/to/ATIDriver
 STAMP=20261226160000 display/snowy/snowy-vbl/build-extension.sh 1
 ```
 
+ATI Apollo Display Driver (the path is needed the first time only):
+
+```bash
+ATIDRIVER=/path/to/ATIDriver STAMP=20261229163125 display/apollo/build-extension.sh 1
+```
+
 ATI DVD Decoder:
 
 ```bash
@@ -73,8 +79,9 @@ motion compensation and of the drawing. It also builds a second variant, `ATI DV
 of mine in the emulator QEMU. Never install that one on a Mac.
 
 The finished files are MacBinary (`.bin`), to copy to the Mac and expand with StuffIt Expander. They are in `rave/build`,
-`qd-accel/build`, `display/piton/build/ext`, `display/jasper/jasper-vbl/build/release`, `display/snowy/snowy-vbl/build/ext` and
-`dvd-decoder/build`. (`display/jasper/build` and `display/snowy/build` hold the drivers of the first step, without the repair.)
+`qd-accel/build`, `display/piton/build/ext`, `display/jasper/jasper-vbl/build/release`, `display/snowy/snowy-vbl/build/ext`,
+`display/apollo/build/ext` and `dvd-decoder/build`. (`display/jasper/build` and `display/snowy/build` hold the drivers of the first
+step, without the repair.)
 
 Every script stops at a compiler warning, at the first failure, and when the finished file's name, type, version, description or icon
 is not what it should be. (Apple's `macbinary` tool, which some scripts call, prints a warning about reader and writer versions. That
@@ -90,6 +97,7 @@ they were tested.
 | `ATIPitonDisplayDriver_1.0.bin` | 118,144 | `e5cd0b86e9b173084a4cc3acd33f7d9b` |
 | `ATISnowyDisplayDriver_1.0.bin` | 149,120 | `cf654685656cbe57fcd2d1bbf761f0e8` |
 | `ATIJasperDisplayDriver_1.0.bin` | 166,016 | `8d2ec25cae70a933f51b5e19c1e543b5` |
+| `ATIApolloDisplayDriver_1.0.bin` | 113,280 | `5347bf4af89fa383bdcce439a5d13857` |
 | `ATIDVDDecoder_1.0.bin` | 84,480 | `4f1ed79e92e6b3f1d962848137beeb13` |
 
 Your build has other md5s: MacBinary stores the file's dates, and the two accelerators and the DVD decoder carry the date and time of
@@ -107,7 +115,7 @@ It says "the same build but for its date", or names every place that differs.
 |---|---|
 | `rave/` | ATI R3xx 3D Accelerator, the RAVE drawing engine |
 | `qd-accel/` | ATI R3xx 2D Accelerator: `init68k.c` is the 68K INIT that loads the PowerPC part, `r3qa.c` |
-| `display/` | the three display drivers: the repairs, and the patchers that build them into ATI's drivers |
+| `display/` | the four display drivers: the repairs, and the patchers that build them into ATI's drivers |
 | `dvd-decoder/` | ATI DVD Decoder: `ati_idct.c` is the library, `mpeg_core.c` decodes, `draw_core.h` draws, `host/` has the tests |
 | `cp-test/` | the microcode of the R300's command processor |
 | `icons/` | the icons |

@@ -9,6 +9,7 @@ chip. A Radeon 9500, 9700 or 9800 should get faster windows, but no 3D. (R3xx is
 > **Status: 1.0, the first release.** It works on real hardware, on three Macs running Mac OS 9.2.2: a Power Mac G4 MDD
 > FireWire 800 with a Radeon 9600, a 15-inch PowerBook G4 1.5 GHz (PowerBook5,4) and a 14-inch iBook G4 Mid 2005
 > (PowerBook6,7). I haven't gotten any reports from other cards or Macs yet. It is a hobby project, offered as-is.
+> **One file requires testing:** ATI Apollo Display Driver, for the eMac 1.42 GHz.
 
 ## Which extensions go with which Mac
 
@@ -23,10 +24,12 @@ Radeon 9700 and gets five: ATI R3xx 3D Accelerator, OpenGLRendererATI, ATI R3xx 
 | **ATI Piton Display Driver** | Display driver: the card's own, repaired. The pointer no longer freezes at startup, startups no longer take minutes, and the screen no longer turns gray when its colors or resolution change | Radeon 9600 from a Power Mac G5 | **Tested:** Power Mac G4 MDD FireWire 800<br>**Expected:** all other G4 AGP Power Macs |
 | **ATI Jasper Display Driver** | Display driver: Mac OS 9 has none for this chip. This is Apple's own from Mac OS X 10.4.11, with the repair for the pointer | Mobility Radeon 9600 and 9700 | **Tested:** PowerBook5,4 (1.5 GHz)<br>**Expected:** PowerBook5,2, PowerBook5,3, PowerBook5,4 (1.33 GHz), PowerBook5,5, PowerBook5,6, PowerBook5,7 |
 | **ATI Snowy Display Driver** | Display driver: the same for the iBook's chip | Mobility Radeon 9550 | **Tested:** PowerBook6,7 (14-inch)<br>**Expected:** PowerBook6,7 (12-inch) |
+| **ATI Apollo Display Driver** (requires testing) | Display driver: Apple's own from Mac OS X 10.4.11, repaired. The pointer should not freeze, startups should not take minutes, and the screen should not stay gray when its colors or resolution change | Radeon 9600 built into an eMac | **Requires testing:** eMac 1.42 GHz |
 | **ATI DVD Decoder** | Apple DVD Player shows its picture: the processor decodes it, because ATI's own DVD library does not know these chips. It needs [a few steps more](#dvds) | Mobility Radeon 9550, 9600 and 9700 | **Tested:** PowerBook5,4 (1.5 GHz)<br>**Expected:** PowerBook5,2, PowerBook5,3, PowerBook5,4 (1.33 GHz), PowerBook5,5, PowerBook5,6, PowerBook5,7, PowerBook6,7 |
 
 **Tested** means that I ran it on that Mac. **Expected** means I haven't gotten any confirmed reports of it working
-there, but its chip is the same or of the same family, so it should work. In a Power Mac G4, the card itself has to work in that Mac first: see [What you
+there, but its chip is the same or of the same family, so it should work. **Requires testing** means that I don't have that Mac, and
+have only run the driver in an emulator, with a simulated graphics card. In a Power Mac G4, the card itself has to work in that Mac first: see [What you
 need](#what-you-need). If you try one of them, please [tell me](../../issues).
 
 - **Which PowerBook is which:** 5,2 and 5,3 are the 15- and 17-inch PowerBook G4 of late 2003, 5,4 and 5,5 those of 2004, and 5,6
@@ -44,9 +47,12 @@ need](#what-you-need). If you try one of them, please [tell me](../../issues).
   it has.
 - **Radeon 9500, 9700 and 9800:** install the 2D extension only. I have no reports from one yet. The 3D one is written for the
   smaller chips of the family: with one of these cards it turns itself off and says so in its log.
-- **eMac 1.42 GHz (2005):** its display driver is not in this release. [65a's topic on
-  macos9lives](https://forums.macos9lives.com/index.php?topic=7683.0) has a Mac OS ROM that brings one, and the Open Firmware lines
-  that cure its gray screen. You only see the ROM file when you are logged in there.
+- **eMac 1.42 GHz (2005): ATI Apollo Display Driver requires testing.** It passed every check in the emulator, but only a real eMac can
+  show that the picture is right. If you have one, I would appreciate a [report](../../issues), good or bad. Before you install the
+  driver, make sure that the eMac can start from another disk, so that you can take it out again. The Mac OS ROM file that the eMac
+  needs is in [65a's topic on macos9lives](https://forums.macos9lives.com/index.php?topic=7683.0), and you only see it when you are
+  logged in there. The Open Firmware lines in that topic cure a gray screen. The driver has its own repair against a gray screen, but keep
+  the lines for a first test.
 - **Other graphics cards:** these extensions do nothing for them. ATI's own go up to the Radeon 9200. For the GeForce FX Go5200 of
   the 12-inch PowerBooks there is Martin Stedron's [macos9-nv34-driver](https://github.com/matrasoriginal/macos9-nv34-driver).
 
@@ -57,7 +63,8 @@ need](#what-you-need). If you try one of them, please [tell me](../../issues).
 - **A Mac that already runs Mac OS 9.2.2.** These extensions do not make Mac OS 9 start on a Mac. The MDD FireWire 800, the eMac
   and every PowerBook and iBook in the table were made for Mac OS X only, and need a patched Mac OS ROM file to start Mac OS 9.
   For the laptops, [MacOS9-G4-Laptop-ROMs](https://github.com/UnexpectedBomb/MacOS9-G4-Laptop-ROMs) says which file to use.
-  The one for the MDD FireWire 800 is on macos9lives' [disc for unsupported G4s](https://macos9lives.com/downloads-macos9).
+  The one for the MDD FireWire 800 is on macos9lives' [disc for unsupported G4s](https://macos9lives.com/downloads-macos9), and one for
+  the eMac is in [65a's topic](https://forums.macos9lives.com/index.php?topic=7683.0) there.
 - **In a Power Mac G4, a card that fits.** ATI's own Mac cards for the G4 do, as they were sold. A card from a Power Mac G5 does
   not. The hook at the end of its connector has to come off, and contacts 3 and 11 on its back have to be covered, because every
   G4 since the Gigabit Ethernet one uses them for something else and does not even power on. That is how my own card was
@@ -196,6 +203,7 @@ Screen, and the discs' menus worked. It needs this set-up:
 ## Not tested yet
 
 - The Macs and cards that the table calls Expected.
+- ATI Apollo Display Driver on an eMac: it requires testing.
 - The iBook with an external display.
 - Any system but Mac OS 9.2.2, any OpenGL renderer but 1.3.5, and an `OpenGLLibrary` (Apple's) older than 1.2.5. Get Info
   shows which version yours is.

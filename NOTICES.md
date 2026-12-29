@@ -128,8 +128,8 @@ here.
 
 ## Not under this repository's license
 
-- **The display drivers.** ATI Piton Display Driver, ATI Jasper Display Driver and ATI Snowy Display Driver on the release page are
-  drivers by ATI and Apple with small repairs of mine inside. The repairs (`vblk.c` and the patchers) are under the MIT
+- **The display drivers.** ATI Piton Display Driver, ATI Jasper Display Driver, ATI Snowy Display Driver and ATI Apollo Display Driver on
+  the release page are drivers by ATI and Apple with small repairs of mine inside. The repairs (`vblk.c` and the patchers) are under the MIT
   License, and the drivers are not. They are not in this repository.
 - **OpenGLRendererATI 1.3.5** on the release page is ATI's own file, unchanged: "©1999-2004 ATI Technologies Inc. All rights
   reserved." It came with ATI's last Mac OS 9 update, of January 2005, and is there because it is the only version I have tried
