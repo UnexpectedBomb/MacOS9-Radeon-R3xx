@@ -1,10 +1,8 @@
 # MacOS9-Radeon-R3xx
 
 **Mac OS 9 extensions that let ATI's Radeon 9550 and 9600 and their mobile versions draw 3D games and move windows themselves.**
-ATI's last Mac OS 9 software, of January 2005, ends with the Radeon 9200. With a newer card Mac OS 9 shows a picture, but the
-processor does all the drawing: large windows move in steps you can see, and 3D games fall back to Apple's software renderer, if
-they run at all. With these extensions Unreal Tournament, Quake III Arena and Return to Castle Wolfenstein run on the graphics
-chip. A Radeon 9500, 9700 or 9800 should get faster windows, but no 3D. (R3xx is ATI's name for the whole family of chips.)
+ATI's last Mac OS 9 software, of January 2005, ends with the Radeon 9200. With an unsupported card, Mac OS 9 draws graphics, but it's all from the CPU instead of the GPU: scrolling and window dragging are sluggish, and 3D games fall back to Apple's software renderer and run poorly (if
+they run at all). With these extensions, 3D accelerated games are driven by the actual GPU. Radeon 9500, 9700 or 9800 (desktop, not mobile) should get faster windows, but no 3D; support for them may be added later. (R3xx is ATI's name for the whole family of chips.)
 
 > **Status: 1.0, the first release.** It works on real hardware, on three Macs running Mac OS 9.2.2: a Power Mac G4 MDD
 > FireWire 800 with a Radeon 9600, a 15-inch PowerBook G4 1.5 GHz (PowerBook5,4) and a 14-inch iBook G4 Mid 2005
@@ -24,7 +22,7 @@ Radeon 9700 and gets five: ATI R3xx 3D Accelerator, OpenGLRendererATI, ATI R3xx 
 | **ATI Piton Display Driver** | Display driver: the card's own, repaired. The pointer no longer freezes at startup, startups no longer take minutes, and the screen no longer turns gray when its colors or resolution change | Radeon 9600 from a Power Mac G5 | **Tested:** Power Mac G4 MDD FireWire 800<br>**Expected:** all other G4 AGP Power Macs |
 | **ATI Jasper Display Driver** | Display driver: Mac OS 9 has none for this chip. This is Apple's own from Mac OS X 10.4.11, with the repair for the pointer | Mobility Radeon 9600 and 9700 | **Tested:** PowerBook5,4 (1.5 GHz)<br>**Expected:** PowerBook5,2, PowerBook5,3, PowerBook5,4 (1.33 GHz), PowerBook5,5, PowerBook5,6, PowerBook5,7 |
 | **ATI Snowy Display Driver** | Display driver: the same for the iBook's chip | Mobility Radeon 9550 | **Tested:** PowerBook6,7 (14-inch)<br>**Expected:** PowerBook6,7 (12-inch) |
-| **ATI Apollo Display Driver** (requires testing) | Display driver: Apple's own from Mac OS X 10.4.11, repaired. The pointer should not freeze, startups should not take minutes, and the screen should not stay gray when its colors or resolution change | Radeon 9600 built into an eMac | **Requires testing:** eMac 1.42 GHz |
+| **ATI Apollo Display Driver** | Display driver: Apple's own from Mac OS X 10.4.11, repaired. The pointer should not freeze, startups should not take minutes, and the screen should not stay gray when its colors or resolution change | Radeon 9600 built into an eMac | **Requires testing:** eMac 1.42 GHz |
 | **ATI DVD Decoder** | Apple DVD Player shows its picture: the processor decodes it, because ATI's own DVD library does not know these chips. It needs [a few steps more](#dvds) | Mobility Radeon 9550, 9600 and 9700 | **Tested:** PowerBook5,4 (1.5 GHz)<br>**Expected:** PowerBook5,2, PowerBook5,3, PowerBook5,4 (1.33 GHz), PowerBook5,5, PowerBook5,6, PowerBook5,7, PowerBook6,7 |
 
 **Tested** means that I ran it on that Mac. **Expected** means I haven't gotten any confirmed reports of it working
