@@ -142,6 +142,10 @@ Mac OS 9 leaves the graphics card's fast AGP link off after a sleep, and 3D shou
 Frames per second, averaged over whole plays of more than a minute, menus included, as the 3D extension logged them. What was on
 the screen differs from play to play, so these are not benchmarks, and heavy scenes run slower.
 
+On a PowerBook5,2 or 5,3 games should run slower than on my PowerBook5,4: their older processor starts at a lower speed (a 1.25 GHz
+one at 768 MHz, as a startup log shows), and my control panel [CPU Speed](https://github.com/UnexpectedBomb/MacOS9-CPU-Speed) cannot
+switch it.
+
 Nanosaur and Bugdom run on all three Macs too. The original Unreal ran on the MDD, and Wolfenstein's multiplayer part on the MDD and
 the iBook, all with earlier test builds. I haven't tried any other game: reports are welcome.
 
